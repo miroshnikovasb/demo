@@ -135,7 +135,58 @@ document.getElementById('targets-form').addEventListener('submit', async (e) => 
 });
 
 // ===== ЧАСТЬ СТУДЕНТА: НАЧАЛО =====
+async function loadTrainingLogs() {
+    const tbody = document.getElementById('training-logs-body');
+    try {
+        const logs = await fetchJSON('/api/training_logs');
+        if (!logs.length) {
+            tbody.innerHTML = '<tr><td colspan="5">Записей пока нет</td></tr>';
+            return;
+        }
+        tbody.innerHTML = logs.map(log => {
+            const isOk = log.status === 'success';
+            const statusClass = isOk ? 'status-ok' : 'status-err';
+            const inertia = log.inertia != null ? Number(log.inertia).toFixed(2) : '—';
+            const silhouette = log.silhouette != null ? Number(log.silhouette).toFixed(4) : '—';
+            return `
+                <tr>
+                    <td>${log.timestamp}</td>
+                    <td>${log.model_version}</td>
+                    <td class="${statusClass}">${log.status}</td>
+                    <td>${inertia}</td>
+                    <td>${silhouette}</td>
+                </tr>
+            `;
+        }).join('');
+    } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5">Ошибка загрузки логов: ${err.message}</td></tr>`;
+    }
+}
 
+document.getElementById('train-btn').addEventListener('click', async () => {
+    const btn = document.getElementById('train-btn');
+    const statusEl = document.getElementById('train-status');
+
+    btn.disabled = true;
+    statusEl.textContent = 'Идёт дообучение модели...';
+    statusEl.style.color = '#1f2933';
+
+    try {
+        const res = await fetchJSON('/api/train', { method: 'POST' });
+        statusEl.textContent =
+            `Готово! Версия: ${res.model_version}, добавлено строк: ${res.added_rows}, ` +
+            `Inertia: ${res.inertia}, Silhouette: ${res.silhouette}`;
+        statusEl.style.color = 'green';
+    } catch (err) {
+        statusEl.textContent = 'Ошибка дообучения: ' + err.message;
+        statusEl.style.color = 'crimson';
+    } finally {
+        btn.disabled = false;
+        await loadTrainingLogs();
+    }
+});
+
+loadTrainingLogs();
 // ===== ЧАСТЬ СТУДЕНТА: КОНЕЦ =====
 
 loadClimate();

@@ -66,8 +66,27 @@
     <!-- ===== ЧАСТЬ СТУДЕНТА: НАЧАЛО ===== -->
     <section class="card" id="training-block">
         <h2>Обучение модели</h2>
-        
+        <button id="train-btn" type="button">Дообучить модель</button>
+        <p id="train-status"></p>
+
+        <table id="training-logs-table">
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Версия</th>
+                    <th>Статус</th>
+                    <th>Inertia</th>
+                    <th>Silhouette</th>
+                </tr>
+            </thead>
+            <tbody id="training-logs-body">
+                <tr>
+                    <td colspan="5">Загрузка журнала...</td>
+                </tr>
+            </tbody>
+        </table>
     </section>
+
     <!-- ===== ЧАСТЬ СТУДЕНТА: КОНЕЦ ===== -->
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>

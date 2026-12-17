@@ -61,5 +61,43 @@ button:hover { background: #3d7cc9; }
 #targets-block input { width: 8rem; }
 
 /* ===== ЧАСТЬ СТУДЕНТА: НАЧАЛО ===== */
+#train-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
 
+#train-status {
+    min-height: 1.2rem;
+    margin: .6rem 0;
+    font-size: .95rem;
+}
+
+#training-logs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: .5rem;
+    font-size: .9rem;
+}
+
+#training-logs-table th,
+#training-logs-table td {
+    padding: .45rem .6rem;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+#training-logs-table th {
+    background: #f9fafb;
+    font-weight: 600;
+}
+
+.status-ok {
+    color: #15803d;
+    font-weight: 600;
+}
+
+.status-err {
+    color: #b91c1c;
+    font-weight: 600;
+}
 /* ===== ЧАСТЬ СТУДЕНТА: КОНЕЦ ===== */
